@@ -8,10 +8,12 @@
             "args": [
                 "-g",
                 "${workspaceFolder}\\src\\*.c",
-                "${workspaceFolder}\\src\\render\\*.c", 
+                "${workspaceFolder}\\src\\render\\*.c",
+                "${workspaceFolder}\\src\\input\\*.c", // Eğer input klasörün ayrıysa burası yakalar
                 "-o",
                 "${workspaceFolder}\\src\\main.exe", 
                 "-IC:\\msys64\\ucrt64\\include\\SDL2",
+                "-I${workspaceFolder}\\src", // Header'ları rahat bulması için include path
                 "-LC:\\msys64\\ucrt64\\lib",
                 "-lmingw32",
                 "-lSDL2main",
