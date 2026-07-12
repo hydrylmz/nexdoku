@@ -1,0 +1,31 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "type": "cppbuild",
+            "label": "SDL2 build",
+            "command": "C:\\msys64\\ucrt64\\bin\\gcc.exe",
+            "args": [
+                "-g",
+                "${workspaceFolder}\\src\\*.c",
+                "${workspaceFolder}\\src\\render\\*.c", 
+                "-o",
+                "${workspaceFolder}\\src\\main.exe", 
+                "-IC:\\msys64\\ucrt64\\include\\SDL2",
+                "-LC:\\msys64\\ucrt64\\lib",
+                "-lmingw32",
+                "-lSDL2main",
+                "-lSDL2"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}" 
+            },
+            "problemMatcher": ["$gcc"],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "detail": "hydrylmz"
+        }
+    ]
+}

@@ -1,0 +1,41 @@
+#include "window.h"
+
+Window init_window(int w, int h, const char *name) {
+    SDL_Window* nWindow = NULL;
+    SDL_Surface* nScreenSurface = NULL;
+    
+    Window errorWindow = {NULL, NULL}; 
+
+    if (SDL_Init(SDL_INIT_VIDEO) < 0) {
+        printf("SDL could not initialize! SDL_Error: %s\n", SDL_GetError());
+        return errorWindow; 
+    }
+    
+    nWindow = SDL_CreateWindow(name, SDL_WINDOWPOS_UNDEFINED, SDL_WINDOWPOS_UNDEFINED, w, h, SDL_WINDOW_SHOWN);
+    if (nWindow == NULL) {
+        printf("Window is NULL\n");
+        return errorWindow;
+    } 
+    
+    nScreenSurface = SDL_GetWindowSurface(nWindow);
+    if (nScreenSurface == NULL) {
+        printf("Surface is NULL\n");
+        SDL_DestroyWindow(nWindow); 
+        return errorWindow; 
+    }
+
+    Window localWindow;
+    localWindow.window = nWindow;
+    localWindow.wsurface = nScreenSurface;
+    return localWindow;
+}
+
+void destroy_window(Window *win) {
+    if (win != NULL) {
+        if (win->window != NULL) {
+            SDL_DestroyWindow(win->window);
+            win->window = NULL;
+        }
+        win->wsurface = NULL;
+    }
+}
