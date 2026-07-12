@@ -1,26 +1,17 @@
 #include <SDL2/SDL.h>
 #include <stdio.h>
+#include "render/window.h"
 
 int main(int argc, char* argv[]) {
-    if (SDL_Init(SDL_INIT_VIDEO) != 0) {
-        printf("SDL_Init hata: %s\n", SDL_GetError());
-        return 1;
+    Window w = init_window(1280,720,"Nexdoku");
+    if (w.window == NULL || w.wsurface == NULL){
+        printf("Window or Surface is NULL");
+        return -1;
     }
-
-    SDL_Window* window = SDL_CreateWindow(
-        "SDL2 Test",
-        SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED,
-        640, 480, 0
-    );
-
-    if (!window) {
-        printf("Pencere olusturulamadi: %s\n", SDL_GetError());
-        return 1;
-    }
-
+    
     SDL_Delay(2000); // 2 saniye bekle
 
-    SDL_DestroyWindow(window);
+    destroy_window(&w);
     SDL_Quit();
     return 0;
 }
