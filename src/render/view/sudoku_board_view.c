@@ -6,7 +6,7 @@ void sudoku_board_view_render(
     int cellCount
 )
 {
-    SDL_SetRenderDrawColor(renderer, 0x00, 0x00, 0x00, 0xFF);  // siyah, döngü dışına çıktı
+    SDL_SetRenderDrawColor(renderer, 0x00, 0x00, 0x00, 0xFF); 
 
     for (int i = 0; i < cellCount; ++i) {
         for (int j = 0; j < cellCount; ++j) {
