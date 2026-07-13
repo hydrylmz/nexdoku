@@ -28,7 +28,7 @@ int main(int argc, char* argv[]) {
             if (e.type == SDL_QUIT) {
                 quit = 1;
             }
-            input_handle_event(&e);
+            input_handle_event(&e, &board);
         }
 
         SDL_SetRenderDrawColor(w.renderer, 0xFF, 0xFF, 0xFF, 0xFF);
