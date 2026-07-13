@@ -1,17 +1,48 @@
 #include <SDL2/SDL.h>
 #include <stdio.h>
 #include "render/window.h"
+#include "render/view/sudoku_board_view.h"
+#include "model/sudoku_board.h"
+#include "input/input_manager.h"
 
 int main(int argc, char* argv[]) {
-    Window w = init_window(1280,720,"Nexdoku");
-    if (w.window == NULL || w.wsurface == NULL){
-        printf("Window or Surface is NULL");
+    int quit = 0;
+    SDL_Event e;
+
+    int cellSize = 50;
+    int cellCount = 6;
+    int screenWidth = cellSize * cellCount;
+    int screenHeight = cellSize * cellCount;
+
+    window_t w = window_init_window(screenWidth, screenHeight, "Nexdoku");
+    if (w.window == NULL || w.renderer == NULL) {
+        printf("Window or Renderer is NULL\n");
         return -1;
     }
-    
-    SDL_Delay(2000); // 2 saniye bekle
 
-    destroy_window(&w);
+    board_t board;
+    sudoku_board_init(&board, cellSize, cellCount);
+
+    while (!quit) {
+        while (SDL_PollEvent(&e) != 0) {
+            if (e.type == SDL_QUIT) {
+                quit = 1;
+            }
+            input_handle_event(&e);
+        }
+
+        SDL_SetRenderDrawColor(w.renderer, 0xFF, 0xFF, 0xFF, 0xFF);
+        SDL_RenderClear(w.renderer);
+
+        sudoku_board_view_render(w.renderer, cellSize, cellCount);
+
+        SDL_RenderPresent(w.renderer);
+
+        SDL_Delay(16);
+    }
+
+    sudoku_board_destroy(&board);
+    window_destroy_window(&w);
     SDL_Quit();
     return 0;
 }
