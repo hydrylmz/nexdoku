@@ -2,14 +2,15 @@
 #include <stdio.h>
 #include "render/window.h"
 #include "render/view/sudoku_board_view.h"
+#include "model/sudoku_board.h"
 #include "input/input_manager.h"
 
 int main(int argc, char* argv[]) {
     int quit = 0;
     SDL_Event e;
 
-    int cellSize = 36;
-    int cellCount = 10;
+    int cellSize = 50;
+    int cellCount = 6;
     int screenWidth = cellSize * cellCount;
     int screenHeight = cellSize * cellCount;
 
@@ -19,6 +20,9 @@ int main(int argc, char* argv[]) {
         return -1;
     }
 
+    board_t board;
+    sudoku_board_init(&board, cellSize, cellCount);
+
     while (!quit) {
         while (SDL_PollEvent(&e) != 0) {
             if (e.type == SDL_QUIT) {
@@ -27,7 +31,7 @@ int main(int argc, char* argv[]) {
             input_handle_event(&e);
         }
 
-        SDL_SetRenderDrawColor(w.renderer, 0x00, 0x00, 0x00, 0xFF);
+        SDL_SetRenderDrawColor(w.renderer, 0xFF, 0xFF, 0xFF, 0xFF);
         SDL_RenderClear(w.renderer);
 
         sudoku_board_view_render(w.renderer, cellSize, cellCount);
@@ -37,6 +41,7 @@ int main(int argc, char* argv[]) {
         SDL_Delay(16);
     }
 
+    sudoku_board_destroy(&board);
     window_destroy_window(&w);
     SDL_Quit();
     return 0;
