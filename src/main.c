@@ -7,7 +7,7 @@ int main(int argc, char* argv[]) {
     int quit = 0;
     SDL_Event e;
 
-    window_t w = window_init_window(1280, 720, "Nexdoku");
+    window_t w = window_init_window(360, 540, "Nexdoku");
     if (w.window == NULL || w.wsurface == NULL) {
         printf("Window or Surface is NULL\n");
         return -1;
