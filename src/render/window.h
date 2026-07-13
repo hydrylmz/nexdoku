@@ -5,7 +5,7 @@
 
 typedef struct{
     SDL_Window *window;
-    SDL_Surface *wsurface;
+    SDL_Renderer *renderer;
 } window_t;
 
 /// Takes width, height and name for initializing window
