@@ -1,4 +1,6 @@
 #include <SDL2/SDL.h>
+#include <SDL2/SDL_image.h>
+#include <SDL2/SDL_ttf.h>
 #include <stdio.h>
 #include "render/window.h"
 #include "render/view/sudoku_board_view.h"
@@ -11,8 +13,10 @@ int main(int argc, char* argv[]) {
 
     int cellSize = 50;
     int cellCount = 6;
-    int screenWidth = cellSize * cellCount;
-    int screenHeight = cellSize * cellCount;
+    int cellTotal = cellSize * cellCount;
+    int expandition_x = cellTotal / 3;
+    int screenWidth = cellTotal + expandition_x;
+    int screenHeight = cellTotal;
 
     window_t w = window_init_window(screenWidth, screenHeight, "Nexdoku");
     if (w.window == NULL || w.renderer == NULL) {
@@ -43,6 +47,8 @@ int main(int argc, char* argv[]) {
 
     sudoku_board_destroy(&board);
     window_destroy_window(&w);
+    TTF_Quit();
+    IMG_Quit();
     SDL_Quit();
     return 0;
 }
