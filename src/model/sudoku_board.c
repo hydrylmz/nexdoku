@@ -22,3 +22,11 @@ void sudoku_board_destroy(board_t *board)
         board->cells = NULL;
     }
 }
+
+cell_t* sudoku_board_get_cell(board_t *board, int x, int y)
+{
+    if (board == NULL || board->cells == NULL) return NULL;
+    if (x < 0 || x >= board->cellCount || y < 0 || y >= board->cellCount) return NULL;
+
+    return &board->cells[x * board->cellCount + y];
+}

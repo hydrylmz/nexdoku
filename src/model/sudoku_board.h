@@ -16,5 +16,5 @@ typedef struct{
 
 void sudoku_board_init(board_t *board, int cellSize, int cellCount);
 void sudoku_board_destroy(board_t *board);
-
+cell_t* sudoku_board_get_cell(board_t *board, int x, int y);
 #endif
