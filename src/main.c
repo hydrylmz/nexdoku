@@ -7,25 +7,11 @@
 #include "model/sudoku_board.h"
 #include "input/input_manager.h"
 #include "events/event_bus.h"
-
-
-static board_t* g_board = NULL;
-
-static void on_cell_clicked(void* payload) {
-    if (g_board == NULL || payload == NULL) return;
-
-    const cell_clicked_payload_t* p = (const cell_clicked_payload_t*)payload;
-    cell_t* cell = sudoku_board_get_cell(g_board, p->cellX, p->cellY);
-
-    if (cell != NULL) {
-        printf("Cell clicked: (%d, %d)\n", cell->x, cell->y);
-    }
-}
+#include "controller/game_controller.h"
 
 int main(int argc, char* argv[]) {
     int quit = 0;
     SDL_Event e;
-
     int cellSize = 50;
     int cellCount = 6;
     int cellTotal = cellSize * cellCount;
@@ -48,7 +34,6 @@ int main(int argc, char* argv[]) {
     sudoku_board_init(&board, cellSize, cellCount);
     g_board = &board;
 
-    // Event bus'i baslat ve tiklama olayina abone ol
     event_bus_init();
     event_bus_subscribe(EVENT_CELL_CLICKED, on_cell_clicked);
 
@@ -71,6 +56,7 @@ int main(int argc, char* argv[]) {
     }
 
     sudoku_board_destroy(&board);
+    g_board = NULL;
     window_destroy_window(&w);
 
     TTF_Quit();

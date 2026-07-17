@@ -2,6 +2,7 @@
 #define SUDOKU_BOARD_H
 
 #include <SDL2/SDL.h>
+#
 
 typedef struct{
     int x;
@@ -13,6 +14,8 @@ typedef struct{
     int cellCount;
     cell_t *cells;   
 } board_t;
+
+extern board_t* g_board;
 
 void sudoku_board_init(board_t *board, int cellSize, int cellCount);
 void sudoku_board_destroy(board_t *board);
