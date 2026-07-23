@@ -12,6 +12,8 @@
                 "${workspaceFolder}\\src\\render\\view\\*.c",
                 "${workspaceFolder}\\src\\input\\*.c",
                 "${workspaceFolder}\\src\\model\\*.c",
+                "${workspaceFolder}\\src\\events\\*.c",
+                "${workspaceFolder}\\src\\controller\\*.c",
                 "-o",
                 "${workspaceFolder}\\src\\main.exe", 
                 "-IC:\\msys64\\ucrt64\\include\\SDL2",

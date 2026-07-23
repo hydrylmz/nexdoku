@@ -6,11 +6,12 @@
 #include "render/view/sudoku_board_view.h"
 #include "model/sudoku_board.h"
 #include "input/input_manager.h"
+#include "events/event_bus.h"
+#include "controller/game_controller.h"
 
 int main(int argc, char* argv[]) {
     int quit = 0;
     SDL_Event e;
-
     int cellSize = 50;
     int cellCount = 6;
     int cellTotal = cellSize * cellCount;
@@ -24,15 +25,24 @@ int main(int argc, char* argv[]) {
         return -1;
     }
 
+    if (TTF_Init() == -1) {
+        printf("SDL_ttf could not initialize! SDL_ttf Error: %s\n", TTF_GetError());
+        return -1;
+    }
+
     board_t board;
     sudoku_board_init(&board, cellSize, cellCount);
+    g_board = &board;
+
+    event_bus_init();
+    event_bus_subscribe(EVENT_CELL_CLICKED, on_cell_clicked);
 
     while (!quit) {
         while (SDL_PollEvent(&e) != 0) {
             if (e.type == SDL_QUIT) {
                 quit = 1;
             }
-            input_handle_event(&e, &board);
+            input_handle_event(&e, cellSize, cellCount);
         }
 
         SDL_SetRenderDrawColor(w.renderer, 0xFF, 0xFF, 0xFF, 0xFF);
@@ -46,9 +56,12 @@ int main(int argc, char* argv[]) {
     }
 
     sudoku_board_destroy(&board);
+    g_board = NULL;
     window_destroy_window(&w);
+
     TTF_Quit();
     IMG_Quit();
     SDL_Quit();
+
     return 0;
 }

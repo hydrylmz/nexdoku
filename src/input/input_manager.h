@@ -1,7 +1,7 @@
 #ifndef INPUT_MANAGER_H
 #define INPUT_MANAGER_H
+
 #include <SDL2/SDL_events.h>
-#include "../model/sudoku_board.h"
 
 typedef struct {
     int mouseX;
@@ -10,6 +10,6 @@ typedef struct {
 
 extern const input_manager_t* InputManager;
 
-void input_handle_event(const SDL_Event* event, board_t *board);
+void input_handle_event(const SDL_Event* event, int cellSize, int cellCount);
 
 #endif
