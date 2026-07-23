@@ -9,6 +9,7 @@ typedef enum {
 typedef struct {
     int cellX;
     int cellY;
+    int cellValue;
 } cell_clicked_payload_t;
 
 typedef void (*event_callback_t)(void* payload);

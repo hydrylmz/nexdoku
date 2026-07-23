@@ -71,7 +71,7 @@ int main(int argc, char* argv[]) {
 
     event_bus_init();
     event_bus_subscribe(EVENT_CELL_CLICKED, on_cell_clicked);
-
+    text_init_manager();
 
     while (!quit) {
         while (SDL_PollEvent(&e) != 0) {
@@ -91,20 +91,25 @@ int main(int argc, char* argv[]) {
         cell_t *start = g_board->cells;
         cell_t *end = g_board->cells + totalCells;
 
-        for (; ptr < end; ++ptr) {
-            int number = ptr->value;
+        for (int row = 0; row < cellCount; ++row) {
+            for (int col = 0; col < cellCount; ++col) {
+                cell_t *cell = sudoku_board_get_cell(g_board, col, row);
+                
+                if (cell && cell->value > 0 && cell->value <= cellCount) {
+                    int number = cell->value;
 
-            if (number <= 0 || number > cellCount) continue;
+                    if (number_textures[number] != NULL) {
+                        SDL_Rect destRect;
+                        
+                        SDL_QueryTexture(number_textures[number], NULL, NULL, &destRect.w, &destRect.h);
 
-            size_t index = ptr - start;
-            int row = index / cellCount;
-            int col = index % cellCount;
+                        destRect.x = col * cellSize + (cellSize - destRect.w) / 2;
+                        destRect.y = row * cellSize + (cellSize - destRect.h) / 2;
 
-            SDL_Rect destRect = number_rects[number];
-            destRect.x = col * cellSize + (cellSize - destRect.w) / 2;
-            destRect.y = row * cellSize + (cellSize - destRect.h) / 2;
-
-            SDL_RenderCopy(w.renderer, number_textures[number], NULL, &destRect);
+                        SDL_RenderCopy(w.renderer, number_textures[number], NULL, &destRect);
+                    }
+                }
+            }
         }
 
         SDL_RenderPresent(w.renderer);
