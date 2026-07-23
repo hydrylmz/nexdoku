@@ -1,6 +1,10 @@
 #include "sudoku_board.h"
 #include <stdlib.h>
 
+
+board_t* g_board = NULL;
+
+
 void sudoku_board_init(board_t *board, int cellSize, int cellCount)
 {
     board->cellSize = cellSize;
