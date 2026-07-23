@@ -14,8 +14,9 @@
                 "${workspaceFolder}\\src\\model\\*.c",
                 "${workspaceFolder}\\src\\events\\*.c",
                 "${workspaceFolder}\\src\\controller\\*.c",
+                "${workspaceFolder}\\src\\render\\text\\*.c",                
                 "-o",
-                "${workspaceFolder}\\src\\main.exe", 
+                "${workspaceFolder}\\main.exe", 
                 "-IC:\\msys64\\ucrt64\\include\\SDL2",
                 "-I${workspaceFolder}\\src",
                 "-LC:\\msys64\\ucrt64\\lib",
@@ -26,7 +27,7 @@
                 "-lSDL2"
             ],
             "options": {
-                "cwd": "${workspaceFolder}" 
+                "cwd": "${workspaceFolder}"
             },
             "problemMatcher": ["$gcc"],
             "group": {
